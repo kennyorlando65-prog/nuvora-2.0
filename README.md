@@ -1,11 +1,12 @@
 # NUVORA 2.0
 
-White-label digital services platform — eSIM data plans, airtime/data top-ups, gift
-cards, game credits and subscriptions — sold globally on a **pay-per-order** basis.
+I built NUVORA 2.0, a white-label digital services platform — eSIM data plans,
+airtime/data top-ups, gift cards, game credits and subscriptions — sold globally on a
+**pay-per-order** basis.
 
 ## What NUVORA is, and is not
 
-These are load-bearing product constraints. Code that contradicts them is a bug.
+I treat these as load-bearing product constraints. Code that contradicts them is a bug.
 
 - NUVORA is **not a wallet** and **does not hold customer money or balances**.
   Every order is paid for directly at checkout through the payment gateway.
@@ -25,7 +26,7 @@ These are load-bearing product constraints. Code that contradicts them is a bug.
 | Frontend + API | Next.js (App Router) on Vercel. **All provider API calls run server-side.** |
 | Database + Auth | Supabase Postgres with Row Level Security enforced from migration one. |
 | Code | This repo is the source of truth. DB changes are versioned SQL in `supabase/migrations/`. |
-| Suppliers | Behind a single adapter interface in `lib/providers/` so one provider can be swapped or added without touching the app. |
+| Suppliers | I put every supplier behind a single adapter interface in `lib/providers/`, so one provider can be swapped or added without touching the app. |
 | Secrets | Vercel Environment Variables (and Supabase secrets for scheduled jobs). Never in the repo. |
 
 **Server-side rule:** supplier API keys never reach the browser, and only publishable
@@ -80,7 +81,7 @@ policies — never rely on a disabled or permissive default.
 
 ## Supplier adapters
 
-Every supplier sits behind one interface (`lib/providers/types.ts`), so a provider can be
+I put every supplier behind one interface (`lib/providers/types.ts`), so a provider can be
 added or swapped without touching checkout, pricing or the database. `resolveAdapter()` in
 `lib/providers/index.ts` is the single place that decides whether a call is real.
 
@@ -108,7 +109,7 @@ treats a repeat of the same key as the same request, and `getStatus()` returns n
 unknown key — which is what makes a retry after a timeout safe rather than a double
 delivery that costs real money.
 
-**Honest scope of the live adapter.** No eSIM supplier has been chosen yet, so
+**Honest scope of the live adapter.** I have not chosen an eSIM supplier yet, so
 `esim-live.ts` is written against a documented, configurable contract with the mapping
 isolated in one place. The transport around it — hard timeout, bounded retry with backoff,
 no retry on auth failure, typed errors — is production-grade; the field mapping is the part
@@ -144,9 +145,9 @@ never committed and never pasted into chat.
 
 ## Status
 
-This repo is under active staged construction. The current build stage, what is proven
-working, and what is still unverified are recorded per stage in the build report that
-accompanies each stage. Treat unverified items as unverified.
+I am building this repo in active staged construction. The current build stage, what is
+proven working, and what is still unverified are recorded per stage in the build report
+that accompanies each stage. Treat unverified items as unverified.
 
 ## Before launch
 
