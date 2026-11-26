@@ -113,8 +113,12 @@ export function AppShell({
           </header>
 
           {/* -- content ---------------------------------------------------- */}
-          <main id="main" className="flex-1 px-4 py-6 lg:px-6 lg:py-8">
-            <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">{children}</div>
+          <main id="main" className="flex-1 px-4 py-6 lg:px-8 lg:py-8">
+            {/* The content column is wide on a desktop and full-width on a phone.
+                It used to be capped at max-w-5xl (64rem) inside a 100rem frame,
+                which left a wide empty gutter on a large screen and made every
+                page read as a narrow document rather than as an app. */}
+            <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">{children}</div>
           </main>
         </div>
       </div>

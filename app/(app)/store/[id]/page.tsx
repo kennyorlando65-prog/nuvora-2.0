@@ -52,7 +52,7 @@ export default async function ProductPage({
         actions={<Pill label={labelOf(PRODUCT_LINE_LABELS, product.product_line)} tone="info" />}
       />
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-start">
         <div className="flex flex-col gap-4">
           <Card title="What you are buying">
             <dl className="grid gap-4 sm:grid-cols-2">
@@ -84,20 +84,20 @@ export default async function ProductPage({
           </Card>
 
           <Card title="Before you pay">
-            <ul className="flex flex-col gap-2 text-xs leading-relaxed text-muted">
-              <li>
+            <ul className="flex flex-col gap-2.5">
+              <li className="nuvora-small">
                 The price is recalculated on our server at checkout. What you see here is
                 what you will be charged.
               </li>
-              <li>
+              <li className="nuvora-small">
                 Payment goes to the payment gateway directly. NUVORA holds no balance for
                 you and there is nothing to top up.
               </li>
-              <li>
+              <li className="nuvora-small">
                 Delivery is digital. Once the gateway confirms payment, the supplier issues
                 your code and it appears on your order page.
               </li>
-              <li>
+              <li className="nuvora-small">
                 Refunds are governed by the Refund &amp; Cancellation policy, which is a
                 working draft pending legal review.
               </li>
@@ -105,12 +105,17 @@ export default async function ProductPage({
           </Card>
         </div>
 
+        {/* The buy panel. Sticky on a desktop so the price and the button stay in
+            view while the reader scrolls the detail column - the two things a
+            purchase decision needs are never off-screen. */}
         <div className="lg:sticky lg:top-6 lg:self-start">
           <Card title="Place an order">
-            <p className="nuvora-label">Price each</p>
-            <p className="font-mono text-2xl font-semibold text-ink">
-              {formatMoney(price, product.currency)}
-            </p>
+            <div>
+              <p className="nuvora-label">Price each</p>
+              <p className="nuvora-figure mt-1 text-3xl">
+                {formatMoney(price, product.currency)}
+              </p>
+            </div>
             <div className="mt-4">
               <CheckoutForm
                 productId={product.id}

@@ -77,20 +77,21 @@ export default async function StorePage({
           }
         />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {products.map((product) => {
             // The live snapshot wins; the base price is only the fallback target. Showing
             // the snapshot is what makes this screen agree with what checkout will charge.
             const price = product.customer_price_minor ?? Number(product.base_price_minor);
 
             return (
-              <article key={product.id} className="nuvora-card flex flex-col gap-3 p-5">
+              <article
+                key={product.id}
+                className="nuvora-card nuvora-card-interactive flex flex-col gap-3 p-5"
+              >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h2 className="truncate text-base font-semibold text-ink">
-                      {product.name}
-                    </h2>
-                    <p className="mt-0.5 font-mono text-[10px] uppercase tracking-widest text-dim">
+                    <h2 className="nuvora-h4 truncate">{product.name}</h2>
+                    <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-dim">
                       {product.sku}
                     </p>
                   </div>
@@ -98,19 +99,23 @@ export default async function StorePage({
                 </div>
 
                 {product.description && (
-                  <p className="text-sm leading-relaxed text-muted">{product.description}</p>
+                  <p className="nuvora-small line-clamp-3">{product.description}</p>
                 )}
 
+                {/* The price is the anchor of the card, so it is the largest thing in
+                    the footer and the only element in tabular figures. The button is
+                    secondary here: the whole card is the target, and a loud primary
+                    button on every tile in a grid of twelve is twelve competing CTAs. */}
                 <div className="mt-auto flex items-end justify-between gap-3 border-t border-line-soft pt-3">
                   <div>
                     <p className="nuvora-label">Price</p>
-                    <p className="font-mono text-lg font-semibold text-ink">
+                    <p className="nuvora-figure mt-0.5 text-xl">
                       {formatMoney(price, product.currency)}
                     </p>
                   </div>
                   <Link
                     href={`/store/${product.id}`}
-                    className="nuvora-btn nuvora-btn-primary px-4 py-2"
+                    className="nuvora-btn nuvora-btn-secondary px-4 py-2"
                   >
                     View
                   </Link>

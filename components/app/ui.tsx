@@ -27,10 +27,10 @@ export function PageHeader({
 }) {
   return (
     <div className="flex flex-wrap items-start justify-between gap-4">
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-1.5">
         <span className="nuvora-label">{label}</span>
-        <h1 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">{title}</h1>
-        {description && <p className="max-w-2xl text-sm text-muted">{description}</p>}
+        <h1 className="nuvora-h1">{title}</h1>
+        {description && <p className="nuvora-body max-w-2xl">{description}</p>}
       </div>
       {actions}
     </div>
@@ -79,8 +79,11 @@ export function StatCard({
       </span>
       <div className="flex min-w-0 flex-col gap-0.5">
         <span className="nuvora-label">{label}</span>
-        <span className="text-xl font-semibold tracking-tight text-ink">{value}</span>
-        {hint && <span className="text-xs text-dim">{hint}</span>}
+        {/* The figure is the point of the card, so it is the largest thing in it -
+            and larger than the page heading, which is what makes a dashboard read
+            as a dashboard rather than as a list of labelled boxes. */}
+        <span className="nuvora-figure text-2xl">{value}</span>
+        {hint && <span className="nuvora-caption">{hint}</span>}
       </div>
     </div>
   );
@@ -102,8 +105,8 @@ export function Card({
       {(title || actions) && (
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex flex-col gap-1">
-            {title && <h2 className="text-sm font-semibold text-ink">{title}</h2>}
-            {description && <p className="text-xs text-muted">{description}</p>}
+            {title && <h2 className="nuvora-h4">{title}</h2>}
+            {description && <p className="nuvora-caption">{description}</p>}
           </div>
           {actions}
         </div>
@@ -131,8 +134,8 @@ export function EmptyState({
 }) {
   return (
     <div className="nuvora-card flex flex-col items-center gap-2 px-6 py-12 text-center">
-      <p className="text-sm font-medium text-ink">{title}</p>
-      {hint && <p className="max-w-md text-xs leading-relaxed text-dim">{hint}</p>}
+      <p className="nuvora-h4">{title}</p>
+      {hint && <p className="nuvora-small max-w-md">{hint}</p>}
       {action && <div className="mt-2">{action}</div>}
     </div>
   );
@@ -203,9 +206,9 @@ export function Td({
 }) {
   return (
     <td
-      className={`border-b border-line-soft py-2.5 pr-3 align-top text-ink ${
+      className={`border-b border-line-soft py-3 pr-3 align-middle text-ink ${
         align === "right" ? "text-right" : "text-left"
-      } ${mono ? "font-mono text-xs" : ""}`}
+      } ${mono ? "font-mono text-xs tabular-nums" : "text-sm"}`}
     >
       {children}
     </td>

@@ -24,10 +24,13 @@ export function PageHeader({
 }) {
   return (
     <div className="flex flex-wrap items-start justify-between gap-4">
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-1.5">
         <span className="nuvora-label">{label}</span>
-        <h2 className="text-lg font-semibold tracking-tight text-ink">{title}</h2>
-        {description && <p className="max-w-2xl text-sm text-muted">{description}</p>}
+        {/* The console heading is one step below the customer app's, because an
+            operator is scanning a dense screen rather than being welcomed to one.
+            It is still a real heading, not a 16px label. */}
+        <h1 className="nuvora-h2">{title}</h1>
+        {description && <p className="nuvora-small max-w-2xl">{description}</p>}
       </div>
       {actions}
     </div>
@@ -58,12 +61,15 @@ export function StatCard({
   return (
     <div className="nuvora-card flex flex-col gap-1.5 p-4">
       <span className="nuvora-label">{label}</span>
+      {/* The figure is the largest thing in the tile and larger than the page
+          heading, so a dashboard reads as a dashboard. Tabular figures keep a
+          row of tiles aligned. */}
       <span
-        className={`text-2xl font-semibold tracking-tight ${
+        className={`nuvora-figure text-3xl ${
           tone === "bad"
             ? "text-bad"
             : tone === "warn"
-              ? "text-accent"
+              ? "text-warn"
               : tone === "ok"
                 ? "text-ok"
                 : "text-ink"
@@ -71,7 +77,7 @@ export function StatCard({
       >
         {value}
       </span>
-      {hint && <span className="text-xs text-dim">{hint}</span>}
+      {hint && <span className="nuvora-caption">{hint}</span>}
     </div>
   );
 }
@@ -86,8 +92,8 @@ export function StatCard({
 export function EmptyState({ title, hint }: { title: string; hint?: string }) {
   return (
     <div className="nuvora-card flex flex-col items-center gap-1.5 px-6 py-12 text-center">
-      <p className="text-sm font-medium text-ink">{title}</p>
-      {hint && <p className="max-w-md text-xs text-dim">{hint}</p>}
+      <p className="nuvora-h4">{title}</p>
+      {hint && <p className="nuvora-small max-w-md">{hint}</p>}
     </div>
   );
 }
@@ -108,8 +114,8 @@ export function Card({
       {(title || actions) && (
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex flex-col gap-1">
-            {title && <h3 className="text-sm font-semibold text-ink">{title}</h3>}
-            {description && <p className="text-xs text-muted">{description}</p>}
+            {title && <h3 className="nuvora-h4">{title}</h3>}
+            {description && <p className="nuvora-caption">{description}</p>}
           </div>
           {actions}
         </div>
@@ -136,7 +142,10 @@ export function Notice({
           : "border-line";
 
   return (
-    <p role="status" className={`rounded-[var(--radius-card)] border ${border} bg-panel px-4 py-3 text-sm text-muted`}>
+    <p
+      role="status"
+      className={`rounded-[var(--radius-card)] border ${border} bg-panel px-4 py-3 text-sm text-muted`}
+    >
       {children}
     </p>
   );
@@ -181,9 +190,9 @@ export function Td({
 }) {
   return (
     <td
-      className={`border-b border-line-soft py-2.5 pr-3 align-top text-ink ${
+      className={`border-b border-line-soft py-3 pr-3 align-middle text-ink ${
         align === "right" ? "text-right" : "text-left"
-      } ${mono ? "font-mono text-xs" : ""}`}
+      } ${mono ? "font-mono text-xs tabular-nums" : "text-sm"}`}
     >
       {children}
     </td>
