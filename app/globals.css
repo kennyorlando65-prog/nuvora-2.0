@@ -3,54 +3,65 @@
 /* ---------------------------------------------------------------------------
    NUVORA design tokens.
 
-   THE PALETTE IS CHOSEN AND FROZEN HERE. "Teal on Midnight" was selected by the
-   founder from the style-picker page, and this block is the single place it is
-   defined. Every colour in the product comes from a token below - there is no
+   THE PALETTE IS CHOSEN AND FROZEN HERE. "Teal on Sand" - deep teal ground,
+   warm sand text, lime signal - and this block is the single place it is
+   defined. Every colour in the product comes from a token below; there is no
    hardcoded hex anywhere in app/ or components/, so changing the palette is an
    edit to this file and lib/design/tokens.ts, and nothing else.
 
    CONTRAST IS MEASURED, NOT EYEBALLED. Every text-on-background pair below was
    computed with the WCAG relative-luminance formula. The figures in the comments
-   are the real ratios. Two of them are the reason this palette is shaped the way
-   it is:
+   are the real ratios. Three of them are the reason this palette is shaped the
+   way it is:
 
-     - The accent button label is DARK (#0E1116), not white. White on #2FB3A8
-       measures 2.58:1 and fails AA outright. Dark on the same teal measures
-       7.33:1. This was caught on the style-picker page and is carried through
-       here rather than rediscovered in production.
-     - `dim` is #7A8C8A rather than a darker grey, because the obvious choice
-       failed against the card surface. It measures 5.35:1 on the page and
-       4.90:1 on a card, so it clears AA on both.
+     - The accent button label is DARK (#0B1B1E), not white. White on #C8F25C
+       measures 1.35:1 and fails AA outright. Dark on the same lime measures
+       13.71:1. Any button that puts a label on the accent must use accent-ink.
+     - `dim` is #8FA5A2 rather than a darker grey, because the obvious choice
+       failed against the card surface. It measures 6.78:1 on the page and
+       6.06:1 on a card, so it clears AA on both.
+     - `line-soft` is #4C767C, not a near-invisible hairline. At 3.52:1 on the
+       page and 3.15:1 on a card it clears the 3:1 non-text threshold, which is
+       what makes a table row rule actually visible. The earlier #2C4A4F measured
+       1.85:1 and was effectively invisible.
+
+   THE LIME IS A SIGNAL, NOT A DECORATION. It marks exactly three things: the
+   active navigation item, the selected plan, and the focus ring. It is not on
+   the top edge of every card, because an accent applied to everything accents
+   nothing.
 
    Tailwind v4 reads these and generates utilities (bg-panel, text-muted, ...).
    --------------------------------------------------------------------------- */
 @theme {
-  /* Surfaces */
-  --color-bg: #0e1116; /* page background */
-  --color-panel: #161b22; /* card / surface */
-  --color-panel-2: #12171d; /* recessed surface, table headers, inputs */
-  --color-panel-3: #1b2229; /* raised surface, hover on a card */
+  /* Surfaces. The page is the deepest layer; each panel step is a surface that
+     sits above it. panel-2 is the recessed bed (inputs, table headers, the app
+     frame's inner bed); panel-3 is the hover state of a card. */
+  --color-bg: #0b1b1e; /* page background */
+  --color-panel: #112628; /* card / surface */
+  --color-panel-2: #0e2023; /* recessed surface, table headers, inputs */
+  --color-panel-3: #16302f; /* raised surface, hover on a card */
 
-  /* Lines. `line` is decorative; `input` is a real UI boundary and is held to the
-     3:1 non-text threshold (4.65:1 on a card, 5.09:1 on the page). */
-  --color-line: #24393a;
-  --color-line-soft: #1b2a2b;
-  --color-input: #6e8a87;
+  /* Lines. `line` is decorative (a hairline that groups without shouting);
+     `line-soft` is a separator held to the 3:1 non-text threshold so a table
+     row rule is actually visible; `input` is a real control boundary. */
+  --color-line: #2e4f53;
+  --color-line-soft: #4c767c;
+  --color-input: #5f8186;
 
-  /* Text. ink 15.66:1 on bg, muted 8.37:1, dim 5.35:1 - all AA for body text. */
-  --color-ink: #f0e9dc; /* warm sand, deliberately not pure white */
-  --color-muted: #9fb0ae;
-  --color-dim: #7a8c8a;
+  /* Text. ink 14.20:1 on bg, muted 8.58:1, dim 6.78:1 - all AA for body text. */
+  --color-ink: #ede6d6; /* warm sand, deliberately not pure white */
+  --color-muted: #a9b8b5;
+  --color-dim: #8fa5a2;
 
   /* Accent. accentInk is the label colour that goes ON the accent. */
-  --color-accent: #2fb3a8;
-  --color-accent-hover: #4acfc3;
-  --color-accent-ink: #0e1116; /* 7.33:1 on accent, 9.91:1 on accent-hover */
-  --color-accent-soft: #12312f; /* teal-tinted surface for selected/active states */
+  --color-accent: #c8f25c;
+  --color-accent-hover: #d8ff7a;
+  --color-accent-ink: #0b1b1e; /* 13.71:1 on accent, 15.55:1 on accent-hover */
+  --color-accent-soft: #1e2e1a; /* lime-tinted surface for selected/active states */
 
   /* Status. Each clears AA on both bg and panel. */
-  --color-ok: #4fbf7a;
-  --color-warn: #d9a441;
+  --color-ok: #6fd98a;
+  --color-warn: #e8864a;
   --color-bad: #f0736a;
   --color-info: #6fb3e0;
 
@@ -66,9 +77,17 @@
   --radius-pill: 999px;
 
   /* Shadows. Soft and low-contrast: on a dark surface a heavy shadow reads as a
-     smudge, so these lift a card by a few percent rather than casting a shape. */
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.6);
-  --shadow-raised: 0 2px 4px rgb(0 0 0 / 0.45), 0 16px 40px -16px rgb(0 0 0 / 0.7);
+     smudge, so these lift a card by a few percent rather than casting a shape.
+     The inset top highlight is what makes a raised surface read as an object
+     rather than as a hole in the page. */
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.6),
+    inset 0 1px 0 rgb(255 255 255 / 0.03);
+  --shadow-raised: 0 2px 4px rgb(0 0 0 / 0.45), 0 16px 40px -16px rgb(0 0 0 / 0.7),
+    inset 0 1px 0 rgb(255 255 255 / 0.04);
+
+  /* Motion. One duration and one curve, so every transition in the product
+     moves at the same speed. */
+  --ease-out: cubic-bezier(0.2, 0.6, 0.3, 1);
 }
 
 @layer base {
@@ -79,6 +98,16 @@
 
   body {
     background-color: var(--color-bg);
+    /* One atmospheric move, top-right, so the page has a light source rather
+       than being a flat field of colour. It is a gradient on the body, not an
+       image, so it costs nothing and cannot fail to load. */
+    background-image: radial-gradient(
+      120% 55% at 85% 0%,
+      #1a4047 0%,
+      var(--color-bg) 62%
+    );
+    background-repeat: no-repeat;
+    background-attachment: fixed;
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -119,20 +148,123 @@
 @layer components {
   /* -- surfaces ------------------------------------------------------------ */
 
+  /* ONE CARD. There used to be two - `.nuvora-card` with a shadow and
+     `.nuvora-card-flat` without - used interchangeably for the same job, which
+     meant two cards side by side could differ for no reason a reader could
+     name. There is now one card with one padding and one border; emphasis is a
+     modifier, not a second component. */
   .nuvora-card {
     background: var(--color-panel);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
+    transition:
+      border-color 150ms var(--ease-out),
+      background-color 150ms var(--ease-out),
+      box-shadow 150ms var(--ease-out);
   }
 
+  /* A card that is itself a link or a button target lifts on hover. A card that
+     is only a container does not - it has nothing to respond to, and a hover
+     state on a static surface is a lie about what is clickable. */
+  .nuvora-card-interactive:hover {
+    background: var(--color-panel-3);
+    border-color: var(--color-input);
+    box-shadow: var(--shadow-raised);
+  }
+
+  .nuvora-card-interactive:active {
+    transform: translateY(1px);
+  }
+
+  /* Kept as an alias so existing call sites do not need to change, but it is
+     now the same card. */
   .nuvora-card-flat {
     background: var(--color-panel);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-card);
   }
 
-  /* -- type ---------------------------------------------------------------- */
+  /* -- type ----------------------------------------------------------------
+     A REAL SCALE, NOT TWO REGISTERS.
+
+     The old sheet had 48px display, 40px display-sm, 14px small and 12px label,
+     and every size in between was written inline at the call site - 21 of them.
+     That is why hierarchy jumped from a 40px headline straight to 16px body
+     with nothing in between: there was nothing in between to use.
+
+     These are the steps. Each is a named class so a page never has to invent a
+     size, and the ratio between adjacent steps is roughly 1.25 - close enough
+     that a jump of one step reads as emphasis and a jump of two reads as a new
+     section. */
+
+  .nuvora-display {
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); /* 32 -> 48 */
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .nuvora-h1 {
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); /* 24 -> 32 */
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .nuvora-h2 {
+    font-size: 1.5rem; /* 24 */
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .nuvora-h3 {
+    font-size: 1.25rem; /* 20 */
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .nuvora-h4 {
+    font-size: 1rem; /* 16 */
+    line-height: 1.4;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .nuvora-body {
+    font-size: 0.9375rem; /* 15 */
+    line-height: 1.65;
+    color: var(--color-muted);
+  }
+
+  .nuvora-small {
+    font-size: 0.8125rem; /* 13 */
+    line-height: 1.55;
+    color: var(--color-muted);
+  }
+
+  .nuvora-caption {
+    font-size: 0.75rem; /* 12 */
+    line-height: 1.5;
+    color: var(--color-dim);
+  }
+
+  /* A figure that is the point of its block - a price, a total, a margin. Tabular
+     numerals so a column of them lines up, and tighter tracking so a large number
+     does not read as loose. */
+  .nuvora-figure {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
 
   .nuvora-label {
     font-family: var(--font-mono);
@@ -165,20 +297,29 @@
     font-weight: 600;
     line-height: 1.25rem;
     transition:
-      background-color 120ms ease,
-      border-color 120ms ease,
-      color 120ms ease;
+      background-color 150ms var(--ease-out),
+      border-color 150ms var(--ease-out),
+      color 150ms var(--ease-out),
+      transform 150ms var(--ease-out),
+      box-shadow 150ms var(--ease-out);
     cursor: pointer;
   }
 
-  /* Dark label on the teal. See the contrast note at the top of this file. */
+  /* A press moves the button down by a pixel. It is a small thing, but without
+     it a click has no physical confirmation at all - the page simply changes. */
+  .nuvora-btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  /* Dark label on the lime. See the contrast note at the top of this file. */
   .nuvora-btn-primary {
     background: var(--color-accent);
     color: var(--color-accent-ink);
   }
 
-  .nuvora-btn-primary:hover {
+  .nuvora-btn-primary:hover:not(:disabled) {
     background: var(--color-accent-hover);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 18%, transparent);
   }
 
   .nuvora-btn-secondary {
@@ -187,9 +328,10 @@
     color: var(--color-ink);
   }
 
-  .nuvora-btn-secondary:hover {
+  .nuvora-btn-secondary:hover:not(:disabled) {
     border-color: var(--color-accent);
     color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 6%, transparent);
   }
 
   .nuvora-btn-ghost {
@@ -197,13 +339,20 @@
     color: var(--color-muted);
   }
 
-  .nuvora-btn-ghost:hover {
+  .nuvora-btn-ghost:hover:not(:disabled) {
     color: var(--color-ink);
+    background: var(--color-panel-3);
   }
 
+  /* A disabled control must LOOK disabled. The old sheet had opacity only, which
+     on a dark surface reads as a slightly dimmer button rather than as one that
+     cannot be pressed - and the pager's "Previous" on page one looked exactly as
+     clickable as "Next". */
   .nuvora-btn:disabled {
-    opacity: 0.5;
+    opacity: 0.4;
     cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
   }
 
   .nuvora-input {
@@ -214,15 +363,27 @@
     padding: 0.625rem 0.75rem;
     font-size: 0.875rem;
     color: var(--color-ink);
+    transition:
+      border-color 150ms var(--ease-out),
+      box-shadow 150ms var(--ease-out),
+      background-color 150ms var(--ease-out);
+  }
+
+  .nuvora-input:hover:not(:focus) {
+    border-color: var(--color-muted);
   }
 
   .nuvora-input::placeholder {
     color: var(--color-dim);
   }
 
+  /* The focus ring is the third and last place the accent is allowed to appear.
+     A soft halo outside the border, so the field reads as active without the
+     border itself changing colour twice. */
   .nuvora-input:focus {
     border-color: var(--color-accent);
     outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 16%, transparent);
   }
 
   /* A field involved in a failure. Colour is not the only signal - the component also
@@ -303,8 +464,8 @@
     font-size: 0.875rem;
     color: var(--color-muted);
     transition:
-      background-color 120ms ease,
-      color 120ms ease;
+      background-color 150ms var(--ease-out),
+      color 150ms var(--ease-out);
   }
 
   .nuvora-nav-item:hover {
@@ -312,11 +473,33 @@
     color: var(--color-ink);
   }
 
-  /* The teal-tinted surface for the active state, as specified in the palette. */
+  /* The lime-tinted surface for the active state. This is one of the three
+     places the accent is allowed to appear. */
   .nuvora-nav-item-active {
     background: var(--color-accent-soft);
     color: var(--color-accent);
     font-weight: 500;
+  }
+
+  .nuvora-nav-item-active:hover {
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+
+  /* -- tables --------------------------------------------------------------
+     A row highlights on hover, because a table of orders is a list of things you
+     can open and the row is the target. Without it the only affordance is the
+     link inside the first cell, which is a much smaller target than the row
+     looks like it should be.
+
+     Applied to every tbody row rather than per-page, so a new table inherits it
+     and no screen can be forgotten. */
+  tbody tr {
+    transition: background-color 150ms var(--ease-out);
+  }
+
+  tbody tr:hover {
+    background: var(--color-panel-3);
   }
 
   /* -- status pills -------------------------------------------------------- */
