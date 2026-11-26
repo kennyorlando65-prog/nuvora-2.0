@@ -149,16 +149,46 @@ export async function signUpAction(formData: FormData): Promise<void> {
   });
 
   if (error) {
+    // THE REAL CAUSE IS LOGGED BEFORE ANY REDIRECT.
+    //
+    // This used to redirect straight to `signup-failed` and drop `error` on the floor, so a
+    // paused project, a rate-limited mailer and a rejected address all produced the same
+    // sentence and nothing anywhere said which. That is what made this failure take a
+    // restore + an auth-config read to diagnose instead of one log line.
+    //
+    // The log carries the code and status only - never the address, never the password -
+    // because a log is a place secrets leak from. The customer still sees one of the short
+    // codes below, so nothing here becomes an account-enumeration oracle.
+    console.error("[auth:signup] supabase signUp failed", {
+      code: error.code,
+      status: error.status,
+      message: error.message,
+    });
+
     // Supabase reports an existing address as a generic error rather than a distinct code,
     // so the message is matched rather than the code. The wording is deliberately the same
     // for "already registered" and "could not create", because a distinct response for an
     // existing address is an account-enumeration oracle.
     const message = error.message.toLowerCase();
+
+    // A mailer that cannot send is not the customer's fault and "try again in a moment"
+    // is a lie: it will fail identically every time until SMTP is configured. Saying so
+    // is more honest than a retry loop, and it does not leak anything about the account.
+    if (
+      message.includes("rate limit") ||
+      message.includes("email rate") ||
+      error.status === 429
+    ) {
+      redirect("/auth/sign-up?error=mailer-limited");
+    }
     if (message.includes("already") || message.includes("registered")) {
       redirect("/auth/sign-up?error=already-registered");
     }
     if (message.includes("password")) {
       redirect("/auth/sign-up?error=weak-password");
+    }
+    if (message.includes("invalid") && message.includes("email")) {
+      redirect("/auth/sign-up?error=invalid-email");
     }
     redirect("/auth/sign-up?error=signup-failed");
   }

@@ -27,6 +27,9 @@ const ERRORS: Record<string, string> = {
   "already-registered":
     "An account already exists for that address. Sign in instead, or reset the password.",
   throttled: "Too many attempts. Wait ten minutes before trying again.",
+  "invalid-email": "That email address was not accepted. Check it for a typo and try again.",
+  "mailer-limited":
+    "We could not send your confirmation email just now. This is on our side, not yours \u2014 please try again later, or contact support and we will finish setting up your account.",
   "signup-failed": "The account could not be created. Try again in a moment.",
 };
 
